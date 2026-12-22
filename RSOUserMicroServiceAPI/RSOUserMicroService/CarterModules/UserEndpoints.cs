@@ -28,7 +28,6 @@ public class UserEndpoints : ICarterModule
             .WithDisplayName("Lol")
             .Produces(StatusCodes.Status400BadRequest)
             .AllowAnonymous()
-            .WithOpenApi()
             .WithTags("Users");
 
         group.MapPost("/register", Register).WithName(nameof(Register)).

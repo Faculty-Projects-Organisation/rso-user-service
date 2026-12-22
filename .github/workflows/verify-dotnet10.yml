@@ -1,0 +1,23 @@
+name: Verify .NET 10
+on:
+  pull_request:
+    branches: [develop, master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: RSOUserMicroServiceAPI
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: RSOUserMicroServiceAPI/global.json
+      - run: dotnet restore RSOUserMicroServiceAPI.sln --locked-mode
+      - run: dotnet build RSOUserMicroServiceAPI.sln -c Release --no-restore
+      - run: dotnet run --project RSOUserMicroService.Tests -c Release --no-build
+      - run: dotnet package list --project RSOUserMicroServiceAPI.sln --vulnerable --include-transitive
+      - run: dotnet publish RSOUserMicroService/RSOUserMicroService.csproj -c Release --no-restore

@@ -1,0 +1,23 @@
+# Local-only requests. Set a local test endpoint before running.
+@host = https://localhost:7202
+
+GET {{host}}/hello
+
+###
+GET {{host}}/users/hello
+
+###
+# Development metadata, no database access.
+GET {{host}}/openapi/v1.json
+
+###
+# Validation only; blank values are intentionally invalid.
+POST {{host}}/users/api/login
+Content-Type: application/json
+
+{"emailOrUsername":"","password":""}
+
+###
+# This route requires a locally configured disposable database. Do not send
+# against a real deployment; use the isolated endpoint tests instead.
+# GET {{host}}/users/api/1

@@ -90,8 +90,6 @@ app.UseStaticFiles();
 app.UseRouting();
 // Carter
 app.MapCarter();
-// OPENAPI SWAGGER
-app.UseOpenApi();
 
 app.UseAuthentication();
 app.UseAuthorization();
@@ -99,3 +97,6 @@ app.UseAuthorization();
 app.UseSerilogRequestLogging();
 
 app.Run();
+
+// Public entry point for isolated WebApplicationFactory integration tests.
+public partial class Program { }

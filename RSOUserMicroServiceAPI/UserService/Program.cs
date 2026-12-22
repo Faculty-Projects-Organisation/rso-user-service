@@ -1,10 +1,4 @@
 using UserService.Services;
-using Grpc.AspNetCore.Server;
-using Grpc.AspNetCore.Server.Internal;
-using Grpc.AspNetCore.Server.Model;
-using Grpc.AspNetCore.Server.Model.Internal;
-using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Extensions.Options;
 
 
 namespace UserService
@@ -22,11 +16,6 @@ namespace UserService
             builder.Services.AddGrpc().AddJsonTranscoding();
 
             builder.Services.AddGrpcReflection();
-            builder.Services.AddGrpcSwagger();
-            builder.Services.AddSwaggerGen(c =>
-            {
-                c.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo { Title = "gRPC using .NET 7 Demo", Version = "v1" });
-            });
 
             var app = builder.Build();
             app.MapGrpcReflectionService();
