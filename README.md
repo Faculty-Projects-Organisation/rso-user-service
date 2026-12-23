@@ -30,7 +30,7 @@ The main API remains Carter/ASP.NET Core with EF Core PostgreSQL, JWT and existi
 The standalone gRPC sample is now included in the root solution and builds on .NET 10 as well.
 This change starts from the develop branch's .NET 10 experiment; it does not merge unrelated master history.
 
-Use .NET SDK 10.0.405 (later .NET 10 feature bands and servicing releases are accepted by global.json).
+Use .NET SDK 10.0.116 or a later stable .NET 10 feature band (including 10.0.405); global.json accepts later .NET 10 feature bands and servicing releases. On SDK 10.0.116/runtime 10.0.16, locked restore, Release build and all 11 isolated tests passed on Windows; the direct/transitive NuGet audit found no vulnerable packages in the four solution projects.
 
 ```bash
 cd RSOUserMicroServiceAPI
